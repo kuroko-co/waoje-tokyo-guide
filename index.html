@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAOJE Tokyo 会員ページのご案内</title>
+<style>
+  :root{
+    --navy:#0f2c53;
+    --navy-light:#1b4079;
+    --accent:#c9a227;
+    --bg:#f6f8fb;
+    --card:#ffffff;
+    --text:#26313f;
+    --muted:#5b6675;
+    --line:#e3e8ef;
+    --soft:#eef3fa;
+    --warn-bg:#fff7e6;
+    --warn-line:#f0d090;
+    --tip-bg:#eef6ff;
+    --tip-line:#bcd7f5;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",Meiryo,sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px 80px;}
+
+  header.hero{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);
+    color:#fff;
+    padding:64px 24px 56px;
+    text-align:center;
+  }
+  .hero .globe{font-size:44px;display:block;margin-bottom:8px;}
+  .hero h1{
+    margin:0 0 14px;
+    font-size:30px;
+    letter-spacing:.02em;
+    line-height:1.4;
+  }
+  .hero p{
+    margin:0 auto;
+    max-width:600px;
+    color:#d7e2f2;
+    font-size:16px;
+  }
+  .hero .tagline{
+    margin-top:20px;
+    display:inline-block;
+    font-size:13px;
+    letter-spacing:.14em;
+    color:var(--accent);
+    border-top:1px solid rgba(255,255,255,.25);
+    padding-top:14px;
+  }
+
+  .intro{
+    background:var(--card);
+    margin:-28px auto 0;
+    max-width:760px;
+    border-radius:14px;
+    padding:30px 34px;
+    box-shadow:0 10px 30px rgba(15,44,83,.08);
+    position:relative;
+  }
+  .intro p{margin:0 0 12px;}
+  .intro p:last-child{margin-bottom:0;}
+
+  section.block{
+    background:var(--card);
+    border-radius:14px;
+    padding:34px 34px 30px;
+    margin-top:26px;
+    box-shadow:0 6px 22px rgba(15,44,83,.05);
+  }
+  h2.sec{
+    font-size:22px;
+    color:var(--navy);
+    margin:0 0 20px;
+    padding-bottom:12px;
+    border-bottom:2px solid var(--soft);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  h2.sec .ico{font-size:22px;}
+
+  .lead{color:var(--muted);margin-top:0;}
+
+  ul.clean{list-style:none;padding:0;margin:0;}
+  ul.clean li{
+    position:relative;
+    padding:10px 0 10px 26px;
+    border-bottom:1px dashed var(--line);
+  }
+  ul.clean li:last-child{border-bottom:none;}
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:4px;top:19px;
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  ul.clean li strong{color:var(--navy);}
+
+  .goal{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+    margin:0 0 4px;
+  }
+  .goal .g{
+    background:var(--soft);
+    border-radius:12px;
+    padding:20px 22px;
+  }
+  .goal .g h3{
+    margin:0 0 6px;
+    color:var(--navy);
+    font-size:16px;
+  }
+  .goal .g p{margin:0;color:var(--text);}
+
+  .feature{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px 22px;
+    margin-bottom:16px;
+  }
+  .feature:last-child{margin-bottom:0;}
+  .feature h3{
+    margin:0 0 8px;
+    font-size:17px;
+    color:var(--navy);
+    display:flex;align-items:center;gap:8px;
+  }
+  .feature p{margin:0 0 8px;}
+  .feature p:last-child{margin-bottom:0;}
+  .feature ul{margin:8px 0 0;padding-left:20px;}
+  .feature ul li{margin-bottom:6px;}
+  .feature ul li:last-child{margin-bottom:0;}
+
+  .callout{
+    border-radius:10px;
+    padding:14px 18px;
+    margin:14px 0 0;
+    font-size:14.5px;
+  }
+  .callout.warn{background:var(--warn-bg);border:1px solid var(--warn-line);}
+  .callout.tip{background:var(--tip-bg);border:1px solid var(--tip-line);}
+  .callout .k{font-weight:700;margin-right:4px;}
+
+  .guide h3.num{
+    font-size:17px;
+    color:var(--navy);
+    margin:26px 0 12px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .guide h3.num:first-of-type{margin-top:8px;}
+  .guide .badge{
+    background:var(--navy);
+    color:#fff;
+    width:26px;height:26px;
+    border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:14px;flex:none;
+  }
+  .note{
+    background:var(--soft);
+    border-left:4px solid var(--accent);
+    padding:14px 18px;
+    border-radius:0 8px 8px 0;
+    margin-top:16px;
+    font-size:14.5px;
+    color:var(--muted);
+  }
+
+  .closing{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);
+    color:#fff;
+    border-radius:14px;
+    padding:36px 34px;
+    margin-top:26px;
+    text-align:center;
+  }
+  .closing h2{margin:0 0 14px;font-size:20px;color:#fff;border:none;}
+  .closing p{margin:0 auto 12px;max-width:620px;color:#dbe5f3;}
+  .closing .sign{
+    margin-top:18px;
+    font-weight:700;
+    letter-spacing:.06em;
+    color:var(--accent);
+  }
+
+  @media(max-width:600px){
+    .hero h1{font-size:24px;}
+    section.block,.intro{padding:24px 20px;}
+    .wrap{padding:0 14px 60px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="globe">🌏</span>
+  <h1>WAOJE Tokyo 会員ページへようこそ</h1>
+  <p>海外で活躍する日本人経営者コミュニティ。都市や国を越えてつながり、有意義な出会いや新たなビジネスチャンスを生み出すグローバルネットワークです。</p>
+  <span class="tagline">GLOBAL ENTREPRENEURS, FROM TOKYO</span>
+</header>
+
+<div class="wrap">
+
+  <div class="intro">
+    <p>WAOJE Tokyo の会員のみなさま、いつも活動へのご参加ありがとうございます。</p>
+    <p>このたび、会員のみなさまがいつでも必要な情報にアクセスでき、会員同士のつながりがもっと生まれるように、<strong>WAOJE Tokyo 会員ページ</strong>を開設しました。</p>
+    <p>このページでは、サイトを立ち上げた背景・実現したいこと・使い方のガイドラインをご案内します。まずは目を通していただき、ぜひ日々の活動にご活用ください。</p>
+  </div>
+
+  <section class="block">
+    <h2 class="sec"><span class="ico">🌱</span>なぜこのページをつくったのか（背景）</h2>
+    <p class="lead">これまで会員情報・イベント情報・活動記録・よくある質問などが、Facebook・メール・各種資料などあちこちに分散していました。その結果、次のような「もったいない状況」が生まれていました。</p>
+    <ul class="clean">
+      <li><strong>どんな会員がいるのか把握しづらい</strong> — 多彩なメンバーが集まっているのに、お互いを知る機会が限られていました。</li>
+      <li><strong>どこにどんな情報があるのか分かりづらい</strong> — 必要な情報を探すのに手間がかかっていました。</li>
+      <li><strong>質問と回答が蓄積されない</strong> — 事務局が毎回個別対応しており、同じ疑問が繰り返されていました。</li>
+      <li><strong>活動内容が可視化されていない</strong> — コミュニティの活動の全体像が見えづらくなっていました。</li>
+      <li><strong>「提供できること・協力してほしいこと・伝えたいこと」が埋もれている</strong> — 協業やマッチングのチャンスが見過ごされていました。</li>
+    </ul>
+    <div class="callout tip"><span class="k">そこで</span>WAOJE Tokyo に関する情報をひとつの場所に集約する会員ページをつくりました。</div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec"><span class="ico">🎯</span>このページで実現したいこと</h2>
+    <div class="goal">
+      <div class="g">
+        <h3>1. 会員向けの情報を一元管理する</h3>
+        <p>WAOJE Tokyo に関する情報・イベント情報・お問い合わせ内容・会員からの告知を集約し、「いつでも・必要なときに」必要な情報へアクセスできる状態をつくります。</p>
+      </div>
+      <div class="g">
+        <h3>2. 会員同士の交流を促進する</h3>
+        <p>会員のプロフィールや、会員発の「事業・サービス（提供できること）・ニーズ（協力してほしいこと）・告知（伝えたいこと）」を見える化し、都市や業種を越えた新しい出会いやビジネスチャンスが生まれる場を目指します。</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:18px;margin-bottom:8px;">このページでまとまって見られるようになるもの：</p>
+    <ul class="clean">
+      <li>WAOJE Tokyo に関するお知らせ・告知</li>
+      <li>イベント情報（活動レポート・参加状況）</li>
+      <li>会員のプロフィール（メンバー一覧）</li>
+      <li>会員発の事業・サービス、ニーズ</li>
+      <li>よくある質問と回答（FAQ）</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2 class="sec"><span class="ico">🧭</span>ページの構成と使い方</h2>
+    <p class="lead">会員のみなさまが<strong>閲覧</strong>でき、投稿や修正は<strong>フォームからのお申し込み → 事務局が対応</strong>という流れで運用しています。各エリアの役割は次のとおりです。</p>
+
+    <div class="feature">
+      <h3>📢 告知</h3>
+      <p>会員向けのお知らせ・案内・募集などを掲載するエリアです。会員のみなさまも「告知作成フォーム」から告知を申請できます。</p>
+      <div class="callout warn"><span class="k">⚠️ ご注意</span>告知はフォーム送信後、自動では反映されません。事務局が内容を確認し、問題がなければ掲載されます。掲載まで数営業日いただく場合があります。</div>
+    </div>
+
+    <div class="feature">
+      <h3>🛠️ 各種修正依頼と問い合わせ</h3>
+      <p>会員情報が掲載されていない、内容を修正したい、掲載を取り下げたい、追加してほしい情報がある——そんなときは<strong>「各種修正依頼と問い合わせ」</strong>から事務局までお気軽にご連絡ください。プロフィールや各種掲載内容の変更は、事務局が対応いたします。</p>
+    </div>
+
+    <div class="feature">
+      <h3>📊 活動ダッシュボード</h3>
+      <p>コミュニティの活動状況をグラフで見える化しています。現在は、<strong>会員商圏</strong>（会員がどの地域・市場で活動しているか）と、<strong>イベント参加人数</strong>の推移を掲載しています。</p>
+    </div>
+
+    <div class="feature">
+      <h3>📅 イベント管理</h3>
+      <p>WAOJE Tokyo が主催・共催するイベント情報を掲載するエリアです。ギャラリービューで、過去・開催予定のイベントを一覧で閲覧できます。各イベントのカードから詳細ページに進み、内容を確認できます。</p>
+      <div class="callout tip"><span class="k">💡</span>イベントへのお申し込みは、各イベントページに記載された外部リンク（Peatix など）から行ってください。イベントの登録・作成は事務局が行っています。</div>
+    </div>
+
+    <div class="feature">
+      <h3>👥 メンバー一覧</h3>
+      <p>WAOJE Tokyo 会員のプロフィールを一覧できるエリアです。どんな会員がいるのかを知り、つながりのきっかけにご活用ください。情報の掲載・修正のご希望は「各種修正依頼と問い合わせ」から事務局までご連絡ください。</p>
+    </div>
+
+    <div class="feature">
+      <h3>💼 事業・サービス</h3>
+      <p>会員が提供する事業・サービス内容を登録・掲載できるエリアです。WAOJE Tokyo 会員向けの宣伝にご活用ください。</p>
+      <ul>
+        <li><strong>掲載したい（登録）：</strong>「事業・サービスの登録フォーム」から送信。内容はデータベースに反映され、会員が閲覧できます。</li>
+        <li><strong>依頼・問い合わせしたい（オファー）：</strong>一覧からサービスを選び、「事業・サービスへのオファーフォーム」から送信。掲載者へ連携されます。</li>
+        <li><strong>修正・取り下げ：</strong>「各種修正依頼と問い合わせ」から事務局へ。</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>🙋 ニーズ</h3>
+      <p>会員のお困りごとや募集事項（発注先を探している／相談に乗ってほしい／協力してくれる方を探している など）を登録・掲載できるエリアです。会員向けの募集・呼びかけにご活用ください。</p>
+      <ul>
+        <li><strong>発信したい（登録）：</strong>「ニーズの登録フォーム」から送信。内容はデータベースに反映され、会員が閲覧できます。</li>
+        <li><strong>応えたい（オファー）：</strong>一覧からニーズを選び、「ニーズへのオファーフォーム」から送信。掲載者へ連携されます。</li>
+        <li><strong>解決済み・取り下げ／修正：</strong>「各種修正依頼と問い合わせ」から事務局へ。</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>❓ FAQ管理</h3>
+      <p>会員からよく寄せられる質問とその回答をまとめたエリアです。お問い合わせいただいた内容は、回答とあわせて FAQ に蓄積され、他の会員にも役立てられます。</p>
+    </div>
+
+    <div class="note">📝 <strong>プロフィールの編集・各種変更について：</strong>現在、会員ご自身での編集ページ（マイページ）は準備中です。プロフィールの追加・修正、告知やニーズ・サービスの取り下げなどは、「各種修正依頼と問い合わせ」から事務局へお知らせください。事務局が対応いたします。</div>
+  </section>
+
+  <section class="block guide">
+    <h2 class="sec"><span class="ico">📌</span>利用ガイドライン</h2>
+    <p class="lead">みなさまが気持ちよく、安心して使えるコミュニティにするために、以下のガイドラインをお願いします。</p>
+
+    <h3 class="num"><span class="badge">1</span>基本的な使い方</h3>
+    <ul class="clean">
+      <li><strong>まずは閲覧してみる</strong> — 告知・イベント・メンバー一覧・事業/サービス・ニーズ・FAQ を見て、コミュニティの今を知ることから。</li>
+      <li><strong>発信は各フォームから</strong> — 告知・事業/サービス・ニーズは、それぞれの登録フォームから申請してください。</li>
+      <li><strong>他の会員に応えるとき（オファー）</strong> — 気になる事業・サービスやニーズには専用フォームからアプローチ。目的を明確に、丁寧に。</li>
+      <li><strong>修正・変更・取り下げは事務局へ</strong> — プロフィールや掲載内容の変更は「各種修正依頼と問い合わせ」から。</li>
+      <li><strong>反映にはお時間をいただきます</strong> — 事務局の確認を経て掲載されるため、すぐに反映されない場合があります。</li>
+    </ul>
+
+    <h3 class="num"><span class="badge">2</span>会員同士の交流マナー</h3>
+    <ul class="clean">
+      <li><strong>敬意を持って接する</strong> — 立場や業種の異なる会員が集まる場です。相手への敬意と誠実さを大切に。</li>
+      <li><strong>アプローチは丁寧に</strong> — オファーは相手の状況を尊重し、目的や背景を明確に伝えましょう。</li>
+      <li><strong>お互いさまの精神で</strong> — 「してもらう」だけでなく「提供できることを発信する」姿勢が、コミュニティを豊かにします。</li>
+      <li><strong>つながりを次の活動へ</strong> — この場で生まれた出会いを、イベントや協業へと育てていきましょう。</li>
+    </ul>
+
+    <h3 class="num"><span class="badge">3</span>禁止事項・ご注意いただきたいこと</h3>
+    <ul class="clean">
+      <li><strong>個人情報の取り扱いに配慮する</strong> — 知り得た他の会員の情報を、本人の許可なく外部へ共有・転載しないでください。</li>
+      <li><strong>一方的・過度な営業や勧誘は控える</strong> — 節度あるビジネスの提案は歓迎ですが、押し売り、しつこい勧誘、マルチ商法・宗教・政治活動などの勧誘はご遠慮ください。</li>
+      <li><strong>不適切な内容を投稿しない</strong> — 誹謗中傷、差別的表現、虚偽の情報、公序良俗に反する内容の申請は禁止します。</li>
+      <li><strong>コミュニティ目的に沿った利用を</strong> — 本ページは WAOJE Tokyo の会員交流と情報共有を目的としています。</li>
+    </ul>
+    <div class="callout warn" style="margin-top:16px;">ガイドラインに反する投稿・行為が確認された場合、事務局が掲載の見送りや削除、利用の制限を行うことがあります。あらかじめご了承ください。</div>
+
+    <h3 class="num"><span class="badge">4</span>お問い合わせ・運営体制</h3>
+    <ul class="clean">
+      <li><strong>困ったときは</strong> — 「各種修正依頼と問い合わせ」または FAQ の問い合わせから、お気軽に事務局へ。</li>
+      <li><strong>回答は FAQ に蓄積されます</strong> — いただいた質問と回答は FAQ として整理され、同じ疑問を持つ他の会員の助けにもなります。</li>
+      <li><strong>運営は事務局が担当します</strong> — 告知やイベントの掲載、会員情報の管理・修正は事務局が行っています。</li>
+    </ul>
+  </section>
+
+  <div class="closing">
+    <h2>🤝 さいごに</h2>
+    <p>このページは、みなさま一人ひとりの参加によって育っていく場です。プロフィールを整え、事業・サービスやニーズを発信し、気になる相手にアプローチする——その小さな一歩が、WAOJE Tokyo のつながりをさらに広げていきます。</p>
+    <p>海外を拠点に活躍する仲間とのネットワークを、ぜひこの場から広げていきましょう。みなさまの積極的なご活用を、心よりお待ちしています。</p>
+    <div class="sign">WAOJE Tokyo 事務局</div>
+  </div>
+
+</div>
+</body>
+</html>
